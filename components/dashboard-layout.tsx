@@ -27,7 +27,6 @@ export function DashboardLayout({ children, title }: DashboardLayoutProps) {
             name: "Master Dashboard",
             href: "/dashboard/master",
             icon: BarChart3,
-            description: "Overview of all departments",
             roles: ["admin"],
           },
         ]
@@ -36,7 +35,7 @@ export function DashboardLayout({ children, title }: DashboardLayoutProps) {
       name: "Service Dashboard",
       href: "/dashboard/service",
       icon: Wrench,
-      description: "Workshop, bodyshop & accessories",
+      
       roles: ["admin", "service"],
     },
   ]
@@ -46,14 +45,12 @@ export function DashboardLayout({ children, title }: DashboardLayoutProps) {
       name: "Employees",
       href: "/employees",
       icon: Users,
-      description: "Staff management & performance",
       roles: ["admin", "service"],
     },
     {
       name: "Transactions",
       href: "/transactions",
       icon: CreditCard,
-      description: "Payment & billing records",
       roles: ["admin", "service"],
     },
   ]
@@ -180,12 +177,13 @@ export function DashboardLayout({ children, title }: DashboardLayoutProps) {
         <div className="flex flex-col flex-grow bg-card border-r border-border">
           <div className="flex h-16 items-center px-6 border-b border-border">
             <div className="flex items-center gap-3">
-              <div className="bg-primary p-2 rounded-lg">
-                <Car className="h-5 w-5 text-primary-foreground" />
-              </div>
+              
               <div>
-                <span className="font-bold text-card-foreground">Shubh Hyundai</span>
-                <p className="text-xs text-muted-foreground">Dashboard Portal</p>
+                 <img
+        src="/download.svg"
+        alt="Shubh Hyundai Logo"
+        className="h-35 w-35 object-contain"
+      />
               </div>
             </div>
           </div>
@@ -235,10 +233,7 @@ export function DashboardLayout({ children, title }: DashboardLayoutProps) {
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="hidden sm:block text-right">
-                <p className="text-sm font-medium text-foreground">Welcome, {user?.name}</p>
-                <p className="text-xs text-muted-foreground capitalize">{user?.role} Dashboard</p>
-              </div>
+              
               <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2 bg-transparent">
                 <LogOut className="h-4 w-4" />
                 <span className="hidden sm:inline">Logout</span>
